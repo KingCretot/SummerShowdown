@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bristol — Unit 1–5 Comprehensive Exercise | KingCretot Experience</title>
+<style>
+  :root{--navy:#1B2C5C;--gold:#E0AC3C;--red:#9B2335;--cream:#FBF6EA;--ink:#22283A;
+        --muted:#6E7488;--line:#D8DDE8;--soft:#F2F4F9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+       line-height:1.55;-webkit-text-size-adjust:100%}
+  .wrap{max-width:820px;margin:0 auto;padding:0 16px 60px}
+  header.top{background:var(--navy);color:#fff;padding:26px 16px 22px;border-bottom:6px solid var(--gold)}
+  header.top .in{max-width:820px;margin:0 auto}
+  header.top h1{margin:0;font-size:26px}
+  header.top .sub{color:var(--gold);font-weight:700;margin-top:4px;font-size:15px}
+  header.top .brand{color:#C3CCE2;font-size:12px;margin-top:8px;letter-spacing:.6px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;
+        box-shadow:0 1px 3px rgba(27,44,92,.06)}
+  .card h2{margin:0 0 4px;font-size:19px;color:var(--navy)}
+  .card .pts{float:right;background:var(--gold);color:var(--navy);font-weight:800;font-size:12px;
+             padding:3px 10px;border-radius:20px}
+  .hint{color:var(--muted);font-size:13.5px;margin:2px 0 14px}
+  label{display:block;font-weight:700;font-size:13px;color:var(--navy);margin:12px 0 5px}
+  input[type=text],input[type=date],textarea{width:100%;padding:11px 12px;border:2px solid var(--line);
+        border-radius:9px;font-size:16px;font-family:inherit;background:#fff}
+  input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  textarea{min-height:110px;resize:vertical}
+  .btn{display:inline-block;background:var(--navy);color:#fff;border:none;border-radius:10px;
+       padding:13px 22px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  .btn:hover{background:#16244b}
+  .btn.gold{background:var(--gold);color:var(--navy)}
+  .btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .q{border-top:1px solid var(--line);padding:16px 0 6px}
+  .q:first-of-type{border-top:none}
+  .qt{font-weight:700;margin-bottom:9px;font-size:15.5px}
+  .qt .n{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;
+         padding:1px 8px;font-size:12.5px;margin-right:8px;vertical-align:1px}
+  .scen{background:var(--soft);border-left:4px solid var(--gold);padding:10px 12px;
+        border-radius:0 8px 8px 0;margin-bottom:10px;font-size:15px}
+  .scen b{color:var(--navy)}
+  .opts{display:grid;gap:8px}
+  .opt{border:2px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;
+       background:#fff;font-size:15px;transition:.12s}
+  .opt:hover{border-color:var(--gold);background:#FFFDF7}
+  .opt.sel{border-color:var(--navy);background:#EEF1F8;font-weight:700}
+  .passage{background:var(--cream);border:1px solid var(--line);border-radius:12px;
+           padding:16px 18px;margin-bottom:6px}
+  .passage h3{margin:0 0 8px;color:var(--navy);font-size:17px}
+  .passage p{margin:0 0 10px;font-size:15.5px}
+  .spell-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .spell-row .btn{padding:9px 15px;font-size:14px}
+  .spell-row input{flex:1;min-width:170px}
+  .sortgrid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .chip{border:2px solid var(--navy);border-radius:22px;padding:9px 15px;background:#fff;
+        cursor:pointer;font-size:14.5px;font-weight:600}
+  .chip:hover{background:#EEF1F8}
+  .chip.used{opacity:.3}
+  .chip.pick{background:#EEF1F8;border-color:var(--gold)}
+  .bins{display:grid;gap:10px}
+  .bin{border:2px dashed var(--line);border-radius:12px;padding:12px;min-height:74px;background:#fff;cursor:pointer}
+  .bin:hover{border-color:var(--gold)}
+  .bin h4{margin:0 0 8px;color:var(--navy);font-size:13px;letter-spacing:.6px}
+  .bin .drop{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{border-radius:16px;padding:6px 12px;font-size:13.5px;background:var(--soft);
+       border:1px solid var(--line)}
+  .mrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:9px 0}
+  .mrow .term{font-weight:800;color:var(--navy);min-width:135px;font-size:15px}
+  .mrow select{flex:1;min-width:190px;padding:10px;border:2px solid var(--line);border-radius:9px;
+               font-size:15px;font-family:inherit;background:#fff}
+  .mrow select:focus{outline:none;border-color:var(--gold)}
+  .bar{height:12px;background:#E4E8F1;border-radius:20px;overflow:hidden;margin:6px 0 4px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));
+         width:0;transition:.35s}
+  .sticky{position:sticky;top:0;z-index:20;background:rgba(251,246,234,.96);backdrop-filter:blur(6px);
+          border-bottom:1px solid var(--line);padding:9px 0;margin-bottom:4px}
+  .sticky .in{max-width:820px;margin:0 auto;padding:0 16px;display:flex;justify-content:space-between;
+              align-items:center;gap:12px;font-size:13px;font-weight:700;color:var(--navy)}
+  .hidden{display:none !important}
+  .fb{margin-top:9px;padding:10px 12px;border-radius:9px;font-size:14px;display:none}
+  .fb.show{display:block}
+  .fb.ok{background:#EAF6F0;color:#155F3B;border-left:4px solid #1E7A4C}
+  .fb.no{background:#FBEDEF;color:#7E2733;border-left:4px solid #B23A48}
+  .result{text-align:center;padding:12px 6px}
+  .result .big{font-size:60px;font-weight:800;color:var(--navy);line-height:1}
+  .result .of{color:var(--muted);font-size:15px;margin-bottom:10px}
+  .badge{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;
+         padding:9px 20px;border-radius:24px;margin:8px 0;font-size:16px}
+  .note{background:#FFF7E8;border:1px solid var(--gold);border-radius:10px;padding:12px 14px;
+        font-size:14px;margin:14px 0}
+  footer.ft{text-align:center;color:var(--muted);font-size:12px;padding:26px 16px 40px;
+            border-top:2px solid var(--gold);margin-top:26px}
+  footer.ft b{color:var(--navy)}
+  @media(min-width:620px){.bins{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>🐄 Bristol — Unit 1–5 Comprehensive Exercise</h1>
+  <div class="sub">Weeks 1–5 Champion Challenge · Grade 2 · 100 Points</div>
+  <div class="brand">KINGCRETOT EXPERIENCE · SUMMER SHOWDOWN 2026</div>
+</div></header>
+
+<div class="sticky hidden" id="hud"><div class="in">
+  <span id="hudP">0 of 31 answered</span><span id="hudR">Answer every question</span>
+</div></div>
+
+<div class="wrap">
+
+  <section class="card" id="startCard">
+    <h2>Before you begin</h2>
+    <p class="hint">Five weeks on the farm — multiplication, division, story elements, and nonfiction. Show Mr. King-Cretot everything you have learned!</p>
+    <label for="sName">Type your full name</label>
+    <input type="text" id="sName" placeholder="First and last name" autocomplete="off">
+    <label for="sDate">Today's date</label>
+    <input type="date" id="sDate">
+    <div class="note">
+      <b>This is a real exercise.</b> There is no "check" button and no hints — do your best on
+      every question, the way you would on a test. You may change an answer any time before you
+      submit. When you are finished, your work goes straight to Mr. King-Cretot, and he will go
+      over it with you.
+    </div>
+    <p style="margin-top:14px"><button class="btn gold" id="startBtn">Begin the Exercise 🚀</button></p>
+    <p class="hint" id="startWarn" style="color:var(--red);display:none">
+      Please type your name and pick the date first.</p>
+  </section>
+
+  <div id="exam" class="hidden">
+
+  <section class="card">
+    <span class="pts">20 pts</span>
+    <h2>1. Word Power</h2>
+    <p class="hint">Match each word to its meaning. 2 points each.</p>
+    <div id="vocabBox"></div>
+  </section>
+
+  <section class="card">
+    <span class="pts">15 pts</span>
+    <h2>2. Spelling Bee</h2>
+    <p class="hint">Tap <b>Hear it</b>, listen to the word and the sentence, then type the word.
+       3 points each. You may listen as many times as you need.</p>
+    <div id="spellBox"></div>
+  </section>
+
+  <section class="card">
+    <span class="pts">20 pts</span>
+    <h2>3. Reading Detective</h2>
+    <p class="hint">Read the passage carefully, then answer. 4 points each.</p>
+    <div class="passage" id="passageBox"></div>
+    <div id="readBox"></div>
+  </section>
+
+  <section class="card">
+    <span class="pts">30 pts</span>
+    <h2>4. Math in Real Life</h2>
+    <p class="hint">Real jobs, real money, real problems. Work every one out on paper first.
+       5 points each.</p>
+    <div id="mathBox"></div>
+  </section>
+
+  <section class="card">
+    <span class="pts">15 pts</span>
+    <h2>5. Sort It Out</h2>
+    <p class="hint">Tap each card to send it to the right bin. Is it a CAUSE (the why) or an EFFECT (what happened)? 3 points each. Tap a card, then tap the bin it belongs in.
+       Tap a card again to move it.</p>
+    <div class="sortgrid" id="chipBox"></div>
+    <div class="bins" id="binBox"></div>
+  </section>
+
+  <section class="card">
+    <span class="pts">bonus</span>
+    <h2>6. The Champion's Write-Up</h2>
+    <p class="hint">Think about one job you do at home or on the farm. Write 3 sentences: what the job is, one way you use MATH to do it, and why the job matters. Use your best handwriting words!</p>
+    <textarea id="written" placeholder="Write your answer here…"></textarea>
+    <p class="hint" style="margin-top:8px">Mr. King-Cretot reads this himself and adds up to
+       10 bonus Showdown points.</p>
+  </section>
+
+  <section class="card" id="submitCard">
+    <h2>Turn It In</h2>
+    <p class="hint">Go back and look over your answers before you submit. Once you submit,
+       you cannot change anything.</p>
+    <div class="bar"><i id="doneBar"></i></div>
+    <p class="hint" id="doneTxt">0 of 31 questions answered</p>
+    <p><button class="btn gold" id="sendBtn" disabled>Submit to Mr. King-Cretot 📨</button></p>
+    <div class="fb" id="fb-send"></div>
+  </section>
+
+  <section class="card hidden" id="resultCard">
+    <div class="result">
+      <div class="big" id="rScore">0</div>
+      <div class="of">out of 100 points</div>
+      <div class="badge" id="rBadge">—</div>
+      <p class="hint" id="rMsg"></p>
+    </div>
+    <div class="note" id="rSent"></div>
+  </section>
+
+  </div>
+
+  <footer class="ft">
+    <b>KingCretot Experience</b> &nbsp;|&nbsp; kce@kingcretot.com &nbsp;|&nbsp; 914.809.0112
+    &nbsp;|&nbsp; kingcretot.com<br>Educate. Empower. Excel.<br>
+    &copy; 2026 KingCretot Experience. All rights reserved.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DATA = {"name": "Bristol", "grade": "Grade 2", "emoji": "🐄", "passage_title": "The Morning Egg Count", "passage": ["Rosie the hen lived in the old red barn at Sunny Creek Farm. Every morning before the sun came up, Bristol walked out with her basket to collect the eggs.", "One Tuesday morning, the barn door was wide open and the hens were gone. Bristol felt her stomach drop. She looked in the tall grass. She looked behind the water trough. Nothing.", "Then she remembered something. Yesterday a storm had knocked the fence post loose. The hens must have wandered through the gap!", "Bristol followed the gap in the fence to the vegetable garden. There they were — all nine hens, pecking happily at the tomatoes. She shooed them back and fixed the post with a hammer and two nails.", "That night she wrote in her farm notebook: \"Check the fence after every storm.\""], "sort_bins": ["CAUSE", "EFFECT"], "vocab_terms": ["factor", "product", "array", "quotient", "remainder", "character", "setting", "cause", "theme", "caption"], "vocab_defs": ["What is left over after sharing equally", "A number being multiplied", "The answer to a multiplication", "The lesson the story teaches you", "The reason WHY something happens", "The answer to a division", "A person or animal in the story", "Where and when the story happens", "Objects lined up in equal rows and columns", "The words under a picture that explain it"], "reading": [["Who is the MAIN character of this story?", ["Bristol", "Rosie the hen", "The storm", "The tomatoes"]], ["What is the SETTING of the story?", ["A city street at night", "Sunny Creek Farm in the morning", "A school classroom", "A boat on a lake"]], ["What CAUSED the hens to get out?", ["Bristol left the gate open", "The storm knocked the fence post loose", "Rosie flew over the fence", "A fox chased them"]], ["What is the LESSON (theme) of this story?", ["Hens like tomatoes", "Always check for damage after a storm", "Barns should be red", "Mornings are cold"]], ["If this story had a photo of the broken fence, the sentence under it explaining the photo would be called a…", ["heading", "caption", "glossary", "title"]]], "math": [["🥚 Egg cartons", "Bristol collects eggs into cartons. Each carton holds 6 eggs, and she fills 4 cartons. How many eggs did she collect?", ["24 eggs", "10 eggs", "18 eggs", "64 eggs"]], ["🌾 Hay bales", "The truck brings 23 bales of hay each trip. It makes 3 trips. How many bales in all? (Stack it and multiply.)", ["69 bales", "26 bales", "63 bales", "93 bales"]], ["🍪 Sharing at snack time", "Mom bakes 24 cookies and shares them equally among 4 kids. How many does each kid get?", ["8 cookies", "6 cookies", "20 cookies", "28 cookies"]], ["🍎 Apple bags", "There are 26 apples. Bristol puts 5 in each bag. How many FULL bags can she make, and how many apples are left over?", ["5 bags, 1 left over", "6 bags, 0 left over", "4 bags, 6 left over", "5 bags, 6 left over"]], ["💵 At the feed store", "Chicken feed costs $5 a bag. Bristol needs 7 bags. How much money does she need?", ["$35", "$12", "$30", "$57"]], ["🌱 Planting the garden — two steps!", "Bristol buys 3 packs of seeds with 12 seeds in each pack. She plants 20 seeds today. How many seeds does she have LEFT?", ["16 seeds", "36 seeds", "56 seeds", "8 seeds"]]], "sort": ["It rained all night", "The field turned to mud", "Bristol forgot to latch the gate", "The goats got into the corn", "The lamb shivered in the cold"]};
+  var KEY  = JSON.parse(decodeURIComponent(escape(window.atob("eyJ2b2NhYiI6IFsxLCAyLCA4LCA1LCAwLCA2LCA3LCA0LCAzLCA5XSwgInNwZWxsIjogW1siZGl2aWRlIiwgIldlIGRpdmlkZSB0aGUgY2Fycm90cyBzbyBldmVyeW9uZSBnZXRzIHRoZSBzYW1lLiJdLCBbInNvbHV0aW9uIiwgIlRoZSBzb2x1dGlvbiBpcyBob3cgdGhlIHByb2JsZW0gZ2V0cyBmaXhlZC4iXSwgWyJwcmVkaWN0IiwgIlVzZSB0aGUgY2x1ZXMgdG8gcHJlZGljdCB3aGF0IGhhcHBlbnMgbmV4dC4iXSwgWyJzaW1pbGFyIiwgIlRoZSB0d28gaGVucyBhcmUgc2ltaWxhciBiZWNhdXNlIGJvdGggYXJlIGJyb3duLiJdLCBbImNvbnRyYXN0IiwgIldlIGNvbnRyYXN0IHRoZSB0d28gaGVucyB0byBzZWUgaG93IHRoZXkgZGlmZmVyLiJdXSwgInJlYWQiOiBbMCwgMSwgMSwgMSwgMV0sICJtYXRoIjogWzAsIDAsIDEsIDAsIDAsIDBdLCAic29ydCI6IFswLCAxLCAwLCAxLCAxXX0="))));
+  var ENDPOINT = "https://formspree.io/f/xdaqdnol";
+  var NQ = DATA.vocab_terms.length + KEY.spell.length + DATA.reading.length +
+           DATA.math.length + DATA.sort.length;
+
+  var state = { name:"", date:"", sent:false };
+  var A = { vocab:{}, spell:{}, read:{}, math:{}, sort:{} };
+  var picked = null;
+
+  function el(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  /* ---------- build ---------- */
+  function buildVocab(){
+    var h = "";
+    DATA.vocab_terms.forEach(function(t, i){
+      h += '<div class="mrow"><span class="term">'+esc(t)+'</span>';
+      h += '<select data-v="'+i+'"><option value="-1">— choose the meaning —</option>';
+      DATA.vocab_defs.forEach(function(d, di){
+        h += '<option value="'+di+'">'+esc(d)+'</option>';
+      });
+      h += '</select></div>';
+    });
+    el("vocabBox").innerHTML = h;
+  }
+
+  function buildSpell(){
+    var h = "";
+    for(var i=0;i<KEY.spell.length;i++){
+      h += '<div class="q"><div class="qt"><span class="n">'+(i+1)+'</span>Listen, then spell the word.</div>';
+      h += '<div class="spell-row"><button class="btn ghost" type="button" data-say="'+i+'">🔊 Hear it</button>';
+      h += '<input type="text" data-sp="'+i+'" placeholder="Type the word" autocomplete="off" '+
+           'autocapitalize="off" autocorrect="off" spellcheck="false"></div></div>';
+    }
+    el("spellBox").innerHTML = h;
+  }
+
+  function say(i){
+    var w = KEY.spell[i][0], s = KEY.spell[i][1];
+    if(!("speechSynthesis" in window)){
+      window.alert("Listening is not available on this device. Ask Mr. King-Cretot to read word "+(i+1)+".");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    [[w,.8],[s,.88],[w,.76]].forEach(function(pair){
+      var u = new SpeechSynthesisUtterance(pair[0]);
+      u.rate = pair[1];
+      window.speechSynthesis.speak(u);
+    });
+  }
+
+  function mcHTML(list, key, scen){
+    var h = "";
+    list.forEach(function(q, i){
+      var opts = scen ? q[2] : q[1];
+      h += '<div class="q"><div class="qt"><span class="n">'+(i+1)+'</span>'+
+           (scen ? "Solve it:" : esc(q[0]))+'</div>';
+      if(scen) h += '<div class="scen"><b>'+esc(q[0])+'</b><br>'+esc(q[1])+'</div>';
+      h += '<div class="opts">';
+      opts.forEach(function(o, oi){
+        h += '<div class="opt" data-k="'+key+'" data-q="'+i+'" data-o="'+oi+'">'+esc(o)+'</div>';
+      });
+      h += '</div></div>';
+    });
+    return h;
+  }
+
+  function buildPassage(){
+    var h = '<h3>'+esc(DATA.passage_title)+'</h3>';
+    DATA.passage.forEach(function(p){ h += '<p>'+esc(p)+'</p>'; });
+    el("passageBox").innerHTML = h;
+  }
+
+  function buildSort(){
+    var ch = "";
+    DATA.sort.forEach(function(s, i){
+      ch += '<div class="chip" data-chip="'+i+'">'+esc(s)+'</div>';
+    });
+    el("chipBox").innerHTML = ch;
+    var bh = "";
+    DATA.sort_bins.forEach(function(b, i){
+      bh += '<div class="bin" data-bin="'+i+'"><h4>'+esc(b)+'</h4><div class="drop"></div></div>';
+    });
+    el("binBox").innerHTML = bh;
+  }
+
+  /* ---------- progress ---------- */
+  function answered(){
+    var n = 0, i;
+    for(i=0;i<DATA.vocab_terms.length;i++){
+      var sel = document.querySelector('select[data-v="'+i+'"]');
+      if(sel && parseInt(sel.value,10) >= 0) n++;
+    }
+    for(i=0;i<KEY.spell.length;i++){
+      var inp = document.querySelector('input[data-sp="'+i+'"]');
+      if(inp && inp.value.replace(/^\s+|\s+$/g,"") !== "") n++;
+    }
+    ["read","math","sort"].forEach(function(k){
+      for(var q in A[k]){ if(A[k].hasOwnProperty(q)) n++; }
+    });
+    return n;
+  }
+
+  function updateHUD(){
+    var n = answered();
+    el("hudP").textContent = n + " of " + NQ + " answered";
+    el("hudR").textContent = (n === NQ) ? "Ready to submit ✓" : (NQ - n) + " to go";
+    el("doneBar").style.width = (n / NQ * 100) + "%";
+    el("doneTxt").textContent = n + " of " + NQ + " questions answered";
+    el("sendBtn").disabled = (n < NQ) || state.sent;
+  }
+
+  /* ---------- grading (silent) ---------- */
+  function norm(s){ return String(s).toLowerCase().replace(/[^a-z]/g,""); }
+
+  function grade(){
+    var sc = { vocab:0, spell:0, read:0, math:0, sort:0 };
+    var review = [];
+    var i;
+
+    for(i=0;i<DATA.vocab_terms.length;i++){
+      var sel = document.querySelector('select[data-v="'+i+'"]');
+      var v = parseInt(sel.value,10);
+      var ok = (v === KEY.vocab[i]);
+      if(ok) sc.vocab += 2;
+      review.push("Word Power · " + DATA.vocab_terms[i] + " — " +
+        (ok ? "CORRECT" : "wrong (chose: " + (v>=0 ? DATA.vocab_defs[v] : "blank") + ")"));
+    }
+
+    for(i=0;i<KEY.spell.length;i++){
+      var inp = document.querySelector('input[data-sp="'+i+'"]');
+      var okS = norm(inp.value) === norm(KEY.spell[i][0]);
+      if(okS) sc.spell += 3;
+      review.push("Spelling · " + KEY.spell[i][0] + " — " +
+        (okS ? "CORRECT" : 'wrote "' + inp.value + '"'));
+    }
+
+    DATA.reading.forEach(function(q, qi){
+      var c = (A.read[qi] === undefined) ? -1 : A.read[qi];
+      var okR = (c === KEY.read[qi]);
+      if(okR) sc.read += 4;
+      review.push("Reading · Q" + (qi+1) + " — " +
+        (okR ? "CORRECT" : "wrong (chose: " + (c>=0 ? q[1][c] : "blank") +
+        " | correct: " + q[1][KEY.read[qi]] + ")"));
+    });
+
+    DATA.math.forEach(function(q, qi){
+      var c = (A.math[qi] === undefined) ? -1 : A.math[qi];
+      var okM = (c === KEY.math[qi]);
+      if(okM) sc.math += 5;
+      review.push("Math · " + q[0] + " — " +
+        (okM ? "CORRECT" : "wrong (chose: " + (c>=0 ? q[2][c] : "blank") +
+        " | correct: " + q[2][KEY.math[qi]] + ")"));
+    });
+
+    DATA.sort.forEach(function(txt, si){
+      var b = (A.sort[si] === undefined) ? -1 : A.sort[si];
+      var okZ = (b === KEY.sort[si]);
+      if(okZ) sc.sort += 3;
+      review.push("Sort · " + txt + " — " +
+        (okZ ? "CORRECT" : "put in " + (b>=0 ? DATA.sort_bins[b] : "nowhere") +
+        " | correct: " + DATA.sort_bins[KEY.sort[si]]));
+    });
+
+    return { sc:sc, review:review,
+             total: sc.vocab + sc.spell + sc.read + sc.math + sc.sort };
+  }
+
+  function badgeFor(t){
+    if(t >= 95) return ["🏆 SHOWDOWN CHAMPION", "Outstanding. That is championship work."];
+    if(t >= 85) return ["🥇 GOLD RANK", "Excellent — you know this material."];
+    if(t >= 75) return ["🥈 SILVER RANK", "Solid work. A little polish and you are golden."];
+    if(t >= 60) return ["🥉 BRONZE RANK", "Good effort. Mr. King-Cretot will go over the misses with you."];
+    return ["📚 KEEP TRAINING", "Every champion reviews. You two will work through this together."];
+  }
+
+  /* ---------- submit ---------- */
+  function send(){
+    if(state.sent) return;
+    var g = grade();
+    var b = badgeFor(g.total);
+    var payload = {
+      _subject: "KCE Unit 1-5 Exercise — " + DATA.name + " — " + g.total + "/100",
+      student: DATA.name,
+      grade_level: DATA.grade,
+      student_typed_name: state.name,
+      date: state.date,
+      total_score: g.total + " / 100",
+      percent: g.total + "%",
+      rank: b[0],
+      section_1_word_power: g.sc.vocab + " / 20",
+      section_2_spelling: g.sc.spell + " / 15",
+      section_3_reading: g.sc.read + " / 20",
+      section_4_math_real_life: g.sc.math + " / 30",
+      section_5_sort_it: g.sc.sort + " / 15",
+      champions_write_up: el("written").value || "(left blank)",
+      question_by_question: g.review.join("\n"),
+      submitted_at: new Date().toString()
+    };
+    var fb = el("fb-send");
+    fb.className = "fb show ok";
+    fb.textContent = "Submitting…";
+    el("sendBtn").disabled = true;
+
+    fetch(ENDPOINT, {
+      method:"POST",
+      headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if(!r.ok) throw new Error("bad");
+      return r.json();
+    }).then(function(){ state.sent = true; done(g, b, true); })
+      .catch(function(){ state.sent = true; done(g, b, false); });
+  }
+
+  function done(g, b, ok){
+    lockAll();
+    el("submitCard").classList.add("hidden");
+    el("hud").classList.add("hidden");
+    el("resultCard").classList.remove("hidden");
+    el("rScore").textContent = g.total;
+    el("rBadge").textContent = b[0];
+    el("rMsg").textContent = b[1];
+    el("rSent").innerHTML = ok
+      ? "<b>Submitted ✓</b> Your exercise went straight to Mr. King-Cretot. He has your full "+
+        "answer sheet and will review every question with you — including the ones you missed."
+      : "<b>Could not submit automatically.</b> Do not close this page. Show this screen to "+
+        "Mr. King-Cretot right away so he can record your score.";
+    el("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  function lockAll(){
+    Array.prototype.forEach.call(document.querySelectorAll("select,input,textarea"), function(n){
+      n.disabled = true;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".opt,.chip,.bin"), function(n){
+      n.style.pointerEvents = "none"; n.style.opacity = ".75";
+    });
+  }
+
+  /* ---------- events ---------- */
+  el("startBtn").addEventListener("click", function(){
+    var n = el("sName").value.replace(/^\s+|\s+$/g,"");
+    var d = el("sDate").value;
+    if(n.length < 2 || !d){ el("startWarn").style.display = "block"; return; }
+    state.name = n; state.date = d;
+    el("startCard").classList.add("hidden");
+    el("exam").classList.remove("hidden");
+    el("hud").classList.remove("hidden");
+    updateHUD();
+    window.scrollTo(0,0);
+  });
+
+  document.addEventListener("change", function(ev){
+    if(ev.target && ev.target.getAttribute && ev.target.getAttribute("data-v") !== null) updateHUD();
+  });
+  document.addEventListener("input", function(ev){
+    if(ev.target && ev.target.getAttribute && ev.target.getAttribute("data-sp") !== null) updateHUD();
+  });
+
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    if(!t.closest) return;
+
+    var sayBtn = t.closest("[data-say]");
+    if(sayBtn){ say(parseInt(sayBtn.getAttribute("data-say"),10)); return; }
+
+    var opt = t.closest(".opt");
+    if(opt){
+      var k = opt.getAttribute("data-k"), q = parseInt(opt.getAttribute("data-q"),10);
+      A[k][q] = parseInt(opt.getAttribute("data-o"),10);
+      Array.prototype.forEach.call(
+        document.querySelectorAll('[data-k="'+k+'"][data-q="'+q+'"]'),
+        function(s){ s.classList.remove("sel"); });
+      opt.classList.add("sel");
+      updateHUD(); return;
+    }
+
+    var chip = t.closest(".chip");
+    if(chip){
+      Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){
+        c.classList.remove("pick"); });
+      picked = parseInt(chip.getAttribute("data-chip"),10);
+      chip.classList.add("pick");
+      return;
+    }
+
+    var bin = t.closest(".bin");
+    if(bin && picked !== null){
+      var bi = parseInt(bin.getAttribute("data-bin"),10);
+      A.sort[picked] = bi;
+      var old = document.querySelector('.tag[data-tag="'+picked+'"]');
+      if(old) old.parentNode.removeChild(old);
+      var tag = document.createElement("span");
+      tag.className = "tag";
+      tag.setAttribute("data-tag", picked);
+      tag.textContent = DATA.sort[picked];
+      bin.querySelector(".drop").appendChild(tag);
+      var c2 = document.querySelector('.chip[data-chip="'+picked+'"]');
+      if(c2){ c2.classList.remove("pick"); c2.classList.add("used"); }
+      picked = null;
+      updateHUD(); return;
+    }
+
+    if(t.id === "sendBtn"){
+      if(window.confirm("Submit your exercise to Mr. King-Cretot?\n\nYou cannot change your answers after this.")) send();
+      return;
+    }
+  });
+
+  /* ---------- init ---------- */
+  buildVocab();
+  buildSpell();
+  buildPassage();
+  el("readBox").innerHTML = mcHTML(DATA.reading, "read", false);
+  el("mathBox").innerHTML = mcHTML(DATA.math, "math", true);
+  buildSort();
+  el("sDate").value = new Date().toISOString().slice(0,10);
+})();
+</script>
+</body>
+</html>
